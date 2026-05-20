@@ -1,6 +1,6 @@
 {
   "name": "tomato-focus-mac",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A polished macOS Pomodoro timer built with Electron, React and TypeScript.",
   "author": "yanglichuan",
   "license": "MIT",

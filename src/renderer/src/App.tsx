@@ -86,14 +86,31 @@ const phaseCopy: Record<Phase, { label: string; kicker: string; icon: ReactEleme
   }
 }
 
-function usePersistentState<T>(key: string, fallback: T): [T, Dispatch<SetStateAction<T>>] {
-  const [value, setValue] = useState<T>(() => {
-    try {
-      const raw = localStorage.getItem(key)
-      return raw ? ({ ...fallback, ...JSON.parse(raw) } as T) : fallback
-    } catch {
+function restorePersistentValue<T>(raw: string | null, fallback: T): T {
+  if (!raw) return fallback
+
+  try {
+    const parsed = JSON.parse(raw) as unknown
+
+    if (Array.isArray(fallback)) {
+      if (Array.isArray(parsed)) return parsed as T
+      if (parsed && typeof parsed === 'object') return Object.values(parsed) as T
       return fallback
     }
+
+    if (fallback && typeof fallback === 'object' && parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      return { ...fallback, ...parsed } as T
+    }
+
+    return parsed as T
+  } catch {
+    return fallback
+  }
+}
+
+function usePersistentState<T>(key: string, fallback: T): [T, Dispatch<SetStateAction<T>>] {
+  const [value, setValue] = useState<T>(() => {
+    return restorePersistentValue(localStorage.getItem(key), fallback)
   })
 
   useEffect(() => {

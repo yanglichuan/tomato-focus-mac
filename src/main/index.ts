@@ -80,7 +80,7 @@ function createWindow(): void {
     trafficLightPosition: { x: 18, y: 18 },
     titleBarStyle: 'hiddenInset',
     webPreferences: {
-      preload: join(__dirname, '../preload/index.js'),
+      preload: join(__dirname, '../preload/index.mjs'),
       sandbox: false,
       contextIsolation: true,
       nodeIntegration: false
